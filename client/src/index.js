@@ -1,20 +1,32 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./index.css";
 import Hero from "./components/Hero";
+import AddNewDesk from "./components/AddNewDesk";
+import SignupForm from "./components/Signup";
+import LogInForm from "./components/Login";
 
-// Your main App component
-const App = () => {
-  return (
-    <>
-      <Hero />
-    </>
-  );
-};
+// Router configuration
+const appRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: <Hero />, // Home page
+  },
+  {
+    path: "/add-your-desk",
+    element: <AddNewDesk />, // Add desk page
+  },
+  {
+    path: "/signup",
+    element: <SignupForm />,
+  },
+  {
+    path: "/login",
+    element: <LogInForm />,
+  },
+]);
 
-// Get the root element
-const rootElement = document.getElementById("root");
-
-// Create root and render
-const root = ReactDOM.createRoot(rootElement);
-root.render(<App />);
+// Render
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<RouterProvider router={appRouter} />);
